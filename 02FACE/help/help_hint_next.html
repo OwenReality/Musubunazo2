@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>その先のヒント | 結城むすぶに捧げる謎</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <main class="card home-card">
+    <h1 class="home-title">その先のヒント</h1>
+    <section class="ugamusubi-hint-section" aria-label="ウガムスビからのヒント">
+      <div class="ugamusubi-hint-buttons">
+        <button class="help-ao-option ugamusubi-hint-choice" type="button" data-hint-group="unsolved" aria-controls="hintPanel" aria-expanded="false">
+          ウガムスビからの謎が解けない
+        </button>
+        <button class="help-ao-option ugamusubi-hint-choice" type="button" data-hint-group="after" aria-controls="hintPanel" aria-expanded="false">
+          ウガムスビからの謎は解けたが、それ以降が分からない
+        </button>
+      </div>
+    </section>
+    <section id="hintPanel" class="hint-panel" aria-label="選択した謎のヒント" hidden>
+      <div id="hintList" class="hint-list"></div>
+    </section>
+    <nav class="help-ao-options" aria-label="ページ移動">
+      <a class="help-ao-option" href="help_hint.html">ヒント一覧へ戻る</a>
+      <a class="help-ao-option" href="../home.html">ホームへ戻る</a>
+    </nav>
+  </main>
+  <script>
+    const ugamusubiHintContents = {
+      unsolved: ["これまでの答えが必要です。", 
+      "クロスワードの要領で埋めていきましょう。", 
+      "入る言葉は「やむ」になると思います。その下の矢印、どこかに見覚えがありませんか？"],
+      after: ["最後はノーヒントです。頑張ってください。"],
+    };
+    const hintPanel = document.getElementById("hintPanel");
+    const hintList = document.getElementById("hintList");
+    const hintChoices = document.querySelectorAll(".ugamusubi-hint-choice");
+
+    hintChoices.forEach((choice) => {
+      choice.addEventListener("click", () => {
+        hintChoices.forEach((button) => {
+          button.setAttribute("aria-expanded", String(button === choice));
+        });
+
+        const hintGroup = choice.dataset.hintGroup;
+        const contents = ugamusubiHintContents[hintGroup];
+        const title =
+          hintGroup === "unsolved"
+            ? "ウガムスビからの謎のヒント"
+            : "ウガムスビの謎の先のヒント";
+        hintList.replaceChildren();
+        hintPanel.hidden = false;
+
+        contents.forEach((hint, index) => {
+          const hintItem = document.createElement("details");
+          hintItem.className = "hint-item";
+
+          const summary = document.createElement("summary");
+          const hintTypes = [
+            "（ノーリスク）",
+            "（可愛いオリジナルセリフ）",
+            "（リスナーからのお題の大喜利挑戦）",
+          ];
+          summary.textContent =
+            hintGroup === "unsolved"
+              ? `${title}${index + 1}${hintTypes[index]}`
+              : title;
+
+          const content = document.createElement("p");
+          content.className = "hint-content";
+          content.textContent = hint || "このヒントは未入力です。";
+
+          hintItem.append(summary, content);
+          hintList.append(hintItem);
+        });
+      });
+    });
+  </script>
+  <footer class="site-footer">Created by Owen</footer>
+</body>
+</html>

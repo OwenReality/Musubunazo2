@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>結城むすぶに捧げる謎</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="card">
+    <p class="question">【認証】<br>コードを入力してください。</p>
+    
+    <div class="answer-box">
+      <input type="text" id="answerInput" placeholder="コードを入力">
+      <button onclick="checkAnswer()">送信</button>
+    </div>
+
+    <p id="resultMessage" class="result"></p>
+  </div>
+
+  <script>
+    function checkAnswer() {
+      const input = document.getElementById("answerInput").value.trim();
+      const message = document.getElementById("resultMessage");
+
+      const destinations = {
+        "#02FACE": "02FACE/index.html",
+        "#E2ACF0": "E2ACF0/index.html"
+      };
+      const destination = destinations[input];
+
+      if (destination) {
+        window.location.href = destination;
+      } else {
+        message.innerText = "❌ コードを認証できませんでした。";
+        message.style.color = "#c62828";
+      }
+    }
+  </script>
+  <footer class="site-footer">Created by Owen</footer>
+</body>
+</html>
