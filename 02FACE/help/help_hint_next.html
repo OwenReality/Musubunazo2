@@ -9,13 +9,16 @@
 <body>
   <main class="card home-card">
     <h1 class="home-title">その先のヒント</h1>
-    <section class="ugamusubi-hint-section" aria-label="ウガムスビからのヒント">
+    <section class="ugamusubi-hint-section" aria-label="ヒントの種類">
       <div class="ugamusubi-hint-buttons">
         <button class="help-ao-option ugamusubi-hint-choice" type="button" data-hint-group="unsolved" aria-controls="hintPanel" aria-expanded="false">
           ウガムスビからの謎が解けない
         </button>
         <button class="help-ao-option ugamusubi-hint-choice" type="button" data-hint-group="after" aria-controls="hintPanel" aria-expanded="false">
           ウガムスビからの謎は解けたが、それ以降が分からない
+        </button>
+        <button class="help-ao-option ugamusubi-hint-choice" type="button" data-hint-group="final" aria-controls="hintPanel" aria-expanded="false">
+          最後の謎が分からない
         </button>
       </div>
     </section>
@@ -32,7 +35,16 @@
       unsolved: ["これまでの答えが必要です。", 
       "クロスワードの要領で埋めていきましょう。", 
       "入る言葉は「やむ」になると思います。その下の矢印、どこかに見覚えがありませんか？"],
-      after: ["最後はノーヒントです。頑張ってください。"],
+      after: ["ウガムスビに協力してもらいましょう。ホームに該当するボタンがあります。", 
+      "参加者は事前に送った15人以外にいません。別の人からの謎、というのは考えにくいです。", 
+      "〈1〉には「お結び縁」が入ります。これまでの謎のギミックを使ってどうにかして「お結び縁からの謎」を画面に表示しましょう。", 
+      "そういえば部屋には意味深な青色の矢印がありましたね…。", 
+      "「央延からの謎」において「う」が「むすび」になれば…。"],
+      final: ["またこの画面だけでは解けません。", 
+      "おむすびが２つ、結び目が２つある画像がどこかにあるはずです。", 
+      "おむすびはチュートリアルの問題に、結び目はStoryの画像にあります。", 
+      "「テ功レイ」、カタカナと思って右から読んでみましょう。", 
+      "「入れ替えて君の色にしろ」、ということです。並び変えてあなたの色にある物、どこかにありましたよね。最後の最後、あなたらしい最後の景色を皆さんに見せてください。"],
     };
     const hintPanel = document.getElementById("hintPanel");
     const hintList = document.getElementById("hintList");
@@ -49,7 +61,9 @@
         const title =
           hintGroup === "unsolved"
             ? "ウガムスビからの謎のヒント"
-            : "ウガムスビの謎の先のヒント";
+            : hintGroup === "after"
+              ? "ウガムスビの謎の先のヒント"
+              : "最後の謎のヒント";
         hintList.replaceChildren();
         hintPanel.hidden = false;
 
@@ -60,13 +74,12 @@
           const summary = document.createElement("summary");
           const hintTypes = [
             "（ノーリスク）",
-            "（可愛いオリジナルセリフ）",
-            "（リスナーからのお題の大喜利挑戦）",
+            "（スクワット20回）",
+            "（200字の可愛いセリフをChatGPTに作らせてね）",
+            "（スクワット50回）",
+            "（500字の可愛いセリフをChatGPTに作らせてね）",
           ];
-          summary.textContent =
-            hintGroup === "unsolved"
-              ? `${title}${index + 1}${hintTypes[index]}`
-              : title;
+          summary.textContent = `${title}${index + 1}${hintTypes[index]}`;
 
           const content = document.createElement("p");
           content.className = "hint-content";
